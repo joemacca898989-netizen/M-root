@@ -1,0 +1,372 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b16"><title>M root</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#0d1425;--line:#202b40;--blue:#2868f5;--muted:#9aa8bf;--text:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d1b,#101a31);color:var(--text);font:15px system-ui,Arial}
+header{padding:22px 4%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}h1{font-size:22px;margin:0}small,.note{color:var(--muted)}
+main{padding:20px 3%;max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section{background:#0a101eee;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+h2{font-size:13px;letter-spacing:1.4px;color:#a9c4ff;margin:0 0 10px}.status{font:13px monospace;color:var(--muted);margin-bottom:12px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}button{border:1px solid var(--line);border-radius:10px;background:#101a2d;color:var(--text);font-weight:700;padding:13px;min-height:46px}button.primary{background:var(--blue);border-color:var(--blue)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#060a13;border:1px solid var(--line);padding:12px;border-radius:10px;min-height:50px;max-height:230px;overflow:auto;font:12px monospace}
+.note{font-size:11px;line-height:1.45}footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:720px){main{grid-template-columns:1fr}header{flex-direction:column}}
+
+.terminal{grid-column:1/-1;border-color:#245a75;background:linear-gradient(145deg,#07131c,#08101d)}
+.termhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.termout{height:250px;max-height:42vh;overflow:auto;background:#02070b;border:1px solid #17465a;border-radius:10px;padding:12px;color:#8ef5ce;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+.termprompt{display:flex;gap:8px;margin-top:9px}.termprompt input{flex:1;min-width:0;background:#030a11;border:1px solid #245a75;border-radius:9px;padding:12px;color:#eafff8;font:14px monospace}.termprompt button{background:#123d4c;border-color:#286b7c}
+
+#pairGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top,#142849,#050914 65%);display:flex;align-items:center;justify-content:center;padding:18px}#pairCard{width:min(100%,480px);background:#0b1425;border:1px solid #28558c;border-radius:18px;padding:22px;box-shadow:0 20px 70px #000b}#pairCard h2{font-size:18px;color:#a9c4ff;letter-spacing:1px}#pairCard input{width:100%;margin:7px 0 12px;padding:13px;border:1px solid #30415e;border-radius:9px;background:#050b16;color:#fff;font:16px monospace}#pairCard button{width:100%;margin-top:8px}#pairNotice{font-size:12px;line-height:1.5;color:#b8c5da}#pairError{color:#ff9b9b;min-height:20px;font-size:12px}body.locked main{visibility:hidden}
+
+.device-risk-warning{margin:14px 3%;padding:14px 16px;border:2px solid #d97706;border-radius:12px;background:#351b0b;color:#fff0d6;font-size:13px;line-height:1.5}.device-risk-warning strong{color:#ffd08a;letter-spacing:.4px}.device-risk-warning p{margin:7px 0 0}
+
+#pairCard .pair-admin-divider{height:1px;background:#30415e;margin:18px 0 8px}#pairCard .pair-admin-divider+h2{margin-bottom:8px}
+
+/* Small-phone responsive layout */
+html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+header,main,section,footer{min-width:0;max-width:100%}
+main{width:100%}
+input,select,textarea,button{max-width:100%;font:inherit}
+input,select,textarea{min-width:0}
+pre,.termout{overflow-wrap:anywhere;word-break:break-word}
+#pairGate{overflow-y:auto;overscroll-behavior:contain;padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));align-items:flex-start}
+#pairCard{width:100%;max-width:480px;margin:auto;min-width:0;padding:clamp(14px,4vw,22px);max-height:none}
+#pairCard input{min-width:0;max-width:100%;font-size:16px}
+#pairCard *{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+  header{padding:16px 4%;gap:8px;flex-wrap:wrap}
+  h1{font-size:clamp(18px,5vw,22px);overflow-wrap:anywhere}
+  main{padding:12px 3%;grid-template-columns:minmax(0,1fr);gap:12px}
+  section{padding:13px;border-radius:13px}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  button{padding:11px 9px;min-height:44px;font-size:13px;overflow-wrap:anywhere}
+  .terminal{grid-column:1}
+  .termhead{align-items:flex-start}
+  .termprompt{flex-wrap:wrap}
+  .termprompt input{flex:1 1 150px;width:100%;font-size:16px}
+  .termprompt button{flex:0 0 auto}
+  .termout{height: min(250px,38vh);padding:9px;font-size:11px}
+  .device-risk-warning{margin:12px 3%;padding:12px;font-size:12px}
+  footer{padding:14px 10px}
+}
+@media(max-width:380px){
+  header{padding:13px 4%}
+  main{padding:10px 2.5%;gap:10px}
+  section{padding:11px}
+  .actions{grid-template-columns:minmax(0,1fr)}
+  .status{font-size:12px;overflow-wrap:anywhere}
+  #pairCard{padding:14px;border-radius:14px}
+  #pairCard h2{font-size:16px;letter-spacing:.5px}
+  #pairCard input{padding:11px;letter-spacing:1px}
+}
+@media(max-height:520px){
+  #pairGate{align-items:flex-start}
+  #pairCard{margin:8px auto}
+}
+
+</style></head><body class="locked">
+<header><div><h1>M ROOT <span style="color:#4380ff">QUEST EDITION</span></h1><small>Device diagnostics · Quest-friendly interface</small></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><small id="mode">Browser mode</small></div></header><div class="device-risk-warning" role="alert"><strong>⚠ DEVICE / ROOT RISK WARNING</strong><p>Rooting or using unsupported root tools can cause your VR headset to fail to start, lose data, become unstable, or require recovery. You could lose access to the headset.</p><p><strong>Version 2.7 note:</strong> Root compatibility on software versions newer than 2.7 is unverified. Do not run root modifications on those versions unless the method is explicitly confirmed compatible with your exact headset and software build. A brick is a possible risk, not a guaranteed outcome.</p><p>Proceed only if you understand the risk, have backups where possible, and are using tools intended for your exact device. Mroot does not provide or guarantee root access.</p></div>
+<div id="pairGate"><div id="pairCard"><h2>M ROOT · HEADSET PAIRING</h2><button type="button" class="primary" style="width:100%;margin:10px 0 14px" onclick="openAndroidSettings()">OPEN ANDROID SETTINGS</button>
+<button type="button" class="primary" style="width:100%;margin:0 0 14px;background:#12334a;border:1px solid #38bdf8" onclick="openDeveloperOptions()">OPEN META ANDROID SETTINGS</button>
+<button id="phoneToolsButton" type="button" class="primary" style="width:100%;margin:8px 0;border:1px solid #38bdf8;background:#12334a" hidden onclick="unlockPhoneTools()">PHONE ACCESS · OPEN TOOLS WITHOUT PAIRING</button>
+<p id="phoneToolsNote" class="note" hidden>Phone access opens Mroot’s local tools only. ADB pairing, root access and Android system permissions still require separate device authorization.</p><div class="device-risk-warning" role="alert"><strong>⚠ DEVICE / ROOT RISK WARNING</strong><p>Rooting or using unsupported root tools can cause your VR headset to fail to start, lose data, become unstable, or require recovery. You could lose access to the headset.</p><p><strong>Version 2.7 note:</strong> Root compatibility on software versions newer than 2.7 is unverified. Do not run root modifications on those versions unless the method is explicitly confirmed compatible with your exact headset and software build. A brick is a possible risk, not a guaranteed outcome.</p><p>Proceed only if you understand the risk, have backups where possible, and are using tools intended for your exact device. Mroot does not provide or guarantee root access.</p></div><p id="pairGateNote">Quest headset users: enter the wireless debugging pairing port and temporary six-digit code. Phone users can open Mroot without pairing.</p><label for="pairPort">Pairing port</label><input id="pairPort" inputmode="numeric" autocomplete="off" placeholder="Example: 37123" maxlength="5"><label for="pairCode">Temporary pairing code</label><input id="pairCode" inputmode="numeric" autocomplete="off" placeholder="6-digit code" maxlength="6"><p id="pairNotice"><b>Important:</b> This webpage cannot perform ADB pairing or verify the headset connection. These values are checked locally only to open the Mroot dashboard; they are not sent, saved, or used to grant ADB/root access. Complete pairing using an authorised ADB client separately. Pairing does not grant root.</p><div id="pairError" role="status"></div><div class="pair-admin-divider"></div><h2 style="margin-top:16px">ADMIN ACCESS</h2><p class="note">Enter the 10-digit admin code to skip this local pairing screen and open the dashboard. This does not pair ADB or grant device permissions.</p><label for="pairAdminCode">Admin code (numbers only)</label><input id="pairAdminCode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" placeholder="10-digit admin code"><button type="button" onclick="unlockFromPairAdmin()">ENTER AS ADMIN</button><p class="note">Admin access only unlocks Mroot's local dashboard. ADB still requires separate authorised pairing.</p><button class="primary" type="button" onclick="unlockMrootTools()">PAIR DEVICE · OPEN TOOLS</button></div></div>
+<main>
+<section id="adminAccessPanel" style="grid-column:1/-1;border:1px solid #31558a">
+<h2>MROOT · ADMIN ACCESS</h2>
+<p class="note">Enter the 10-digit demo admin code to reveal the Mroot admin dashboard. This code only unlocks local dashboard controls; it does not bypass headset pairing, ADB authorisation, Android permissions, or root security.</p>
+<label for="mrootAdminCode">ADMIN CODE (NUMBERS ONLY)</label>
+<div class="actions"><input id="mrootAdminCode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="off" placeholder="Enter 10-digit code" style="flex:1;min-width:180px;padding:12px;border:1px solid #30415e;border-radius:9px;background:#050b16;color:#fff;font:16px monospace;letter-spacing:3px"><button class="primary" onclick="unlockMrootAdmin()">UNLOCK ADMIN</button></div>
+<div id="mrootAdminMessage" class="status" aria-live="polite">Admin dashboard locked</div>
+<div id="mrootAdminTools" hidden><strong>ADMIN DASHBOARD · LOCAL ONLY</strong><p class="note">Admin view unlocked. Device-level actions still require their own authorised permissions.</p><div class="actions"><button onclick="document.getElementById('adbPairPanel').scrollIntoView({behavior:'smooth'})">ADB PAIRING</button><button onclick="document.getElementById('rootAccessPanel').scrollIntoView({behavior:'smooth'})">ROOT STATUS</button><button onclick="document.getElementById('endClintPanel').scrollIntoView({behavior:'smooth'})">END CLINT</button><button onclick="lockMrootAdmin()">LOCK ADMIN</button></div></div>
+</section>
+<section><h2>DEVICE</h2><div class="status" id="deviceStatus">Ready</div><div class="actions"><button class="primary" onclick="deviceInfo()">SNAPSHOT</button><button onclick="storageInfo()">STORAGE</button></div><pre id="deviceOut">Press SNAPSHOT to inspect available device information.</pre><p class="note">The APK can read some standard Android information. Browser access is more limited.</p></section>
+<section><h2>NETWORK</h2><div class="status" id="netStatus">Waiting for test</div><div class="actions"><button class="primary" onclick="networkInfo()">INFO</button><button onclick="pingTest()">CONNECTIVITY TEST</button></div><pre id="netOut">Browser-safe network diagnostics. Not an ICMP ping.</pre></section>
+<section><h2>LOGCAT / REPORTS</h2><div class="status">Diagnostic reports</div><div class="actions"><button class="primary" onclick="makeReport()">CREATE REPORT</button><button onclick="copyReport()">COPY REPORT</button></div><pre id="logOut">System-wide logcat requires an authorised external ADB connection.</pre></section>
+<section><h2>APPS</h2><div class="status">Restricted inventory</div><div class="actions"><button class="primary" onclick="appInfo()">CHECK SUPPORT</button><button onclick="msg('appOut','App management is not available to ordinary web pages.')">APP MANAGEMENT</button></div><pre id="appOut">Quest does not expose a full installed-app list to ordinary web pages.</pre></section>
+<section><h2>FILES</h2><div class="status">User-selected files only</div><div class="actions"><button class="primary" onclick="document.querySelector('#pick').click()">SELECT FILE</button><button onclick="msg('fileOut','Direct device file browsing is not available.')">DEVICE FILES</button><input id="pick" type="file" hidden onchange="showFile(this)"></div><pre id="fileOut">Only files you explicitly select can be inspected by this page.</pre></section>
+<section><h2>SHELL / ROOT</h2><div class="status">No ADB shell connection</div><div class="actions"><button class="primary" onclick="msg('shellOut','ADB shell is not exposed to Quest Browser.')">CHECK ADB</button><button onclick="msg('shellOut','Root status cannot be verified here. This app does not attempt rooting or bypass security.')">ROOT STATUS</button></div><pre id="shellOut">Shell access is not exposed in browser mode. The APK reports ADB as an external, authorised connection only. Root execution is unsupported.</pre></section>
+
+<section id="vpnPanel"><h2>PROTON VPN CONTROL CENTRE</h2>
+<div class="status" id="vpnStatus">VPN status: not yet checked</div>
+<div class="actions"><button class="primary" onclick="openProtonVPN()">OPEN / CONNECT IN PROTON</button><button onclick="checkVPN()">CHECK VPN STATUS</button>
+<button onclick="openProtonSettings()">VPN SETTINGS</button><button onclick="showVPNIPHelp()">VIEW PUBLIC IP</button></div>
+<p class="note">Preferred country (choose it here, then select an available server in Proton VPN):</p>
+<select id="vpnCountry" style="width:100%;padding:12px;border-radius:9px;background:#101a2d;color:#edf3ff;border:1px solid #202b40">
+<option>Fastest available</option><option>Netherlands</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Belgium</option><option>Switzerland</option><option>Japan</option><option>Canada</option><option>Australia</option><option>Spain</option><option>Italy</option><option>Sweden</option><option>Norway</option><option>Poland</option><option>Singapore</option></select>
+<div class="actions" style="margin-top:9px"><button onclick="openProtonVPN(true)">OPEN PROTON FOR SELECTED COUNTRY</button><button onclick="vpnHelp()">CONNECTION HELP</button><button onclick="startVPNTimer()">START SESSION TIMER</button><button onclick="stopVPNTimer()">STOP TIMER</button></div>
+<pre id="vpnTimer">Session timer: not running</pre><pre id="vpnOut">Proton VPN manages server availability, sign-in, and the encrypted tunnel. Choose a preferred country above, open Proton VPN, then select an available server and connect there.</pre>
+<p class="note">Mroot can open Proton VPN and, in the Android app, check whether Android reports an active VPN transport. It cannot select/connect to a Proton server directly, read Proton account details, or guarantee that an active VPN belongs to Proton. The country list is a preference helper, not a live server inventory. Public IP is best checked in Proton's app or its official connection/status page.</p></section>
+
+<section id="rootAccessPanel" style="grid-column:1/-1"><h2>ROOT / SINGULARITY STATUS & COMPATIBILITY</h2>
+<div class="status" id="rootAccessStatus">Not checked · compatibility unknown</div>
+<div class="actions"><button class="primary" onclick="checkRootAccess()">CHECK DEVICE STATUS</button><button onclick="runSingularityCheck()">SINGULARITY CHECK</button><button onclick="showRootAccessInfo()">ACCESS DETAILS</button></div>
+<pre id="rootAccessOut">Run a scan to review device details, common root indicators and available Mroot capabilities. No privilege changes are made.</pre>
+<div id="rootAdvancedTools" hidden><b>READ-ONLY DIAGNOSTICS</b><p class="note">A possible root indicator was found. This is not proof that root works or that any particular tool is compatible.</p><pre id="rootAdvancedOut">No diagnostics run yet.</pre></div>
+<div class="status" id="singularityStatus">Singularity integration: not installed / not verified</div><pre id="singularityOut">No verified Singularity SDK, service, or API is bundled with this project. Mroot will not invent compatibility or claim access to Singularity features.</pre>
+<p class="note">This build provides device diagnostics only. It does not include root exploits, permission escalation, game injection, or security bypasses. Check any third-party tool's official documentation and exact device support before use.</p></section>
+
+<section id="tempRootPanel" style="grid-column:1/-1"><h2>TEMP ROOT · DIAGNOSTIC SESSION</h2><div class="status" id="tempRootStatus">Idle · no privileged session started</div><div class="actions"><button class="primary" onclick="runTempRoot()">RUN TEMP ROOT DIAGNOSTICS</button><button onclick="checkTempRoot()">REFRESH STATUS</button><button onclick="endTempRootSession()">END DIAGNOSTIC SESSION</button></div><pre id="tempRootOut">Press RUN TEMP ROOT DIAGNOSTICS to collect read-only device information. This button does not root the headset or start a privileged session.</pre>
+<div class="status" id="tempRootPermStatus">App permission review: ready</div><pre id="tempRootPermOut">Mroot's Android manifest requests only Internet and network-state access. No root permission is declared.</pre>
+<p class="note">ADB pairing does not grant root. This diagnostic session only reads information exposed by Android and the browser. Ending it clears the displayed session report; it does not change headset permissions.</p></section>
+
+
+<section id="adblockPanel" style="grid-column:1/-1"><h2>MROOT DNS AD BLOCKER</h2>
+<div class="status" id="adblockStatus">Protection setup: not configured</div>
+<p class="note">Configure Android Private DNS with a reputable ad-blocking DNS provider to filter many ads and trackers across apps. This panel manages your local domain lists and opens Android DNS settings; it does not inspect traffic or claim that requests are being blocked.</p>
+<div class="actions"><button class="primary" onclick="openPrivateDns()">OPEN ANDROID PRIVATE DNS</button><button onclick="setAdblockEnabled()">TOGGLE PREFERENCE</button><button onclick="exportAdblockLists()">EXPORT DOMAIN LISTS</button><button onclick="resetAdblockLists()">RESET LOCAL LISTS</button></div>
+<div class="status" id="adblockPref">Mroot preference: enabled</div>
+<div class="actions"><div><label for="blockDomain">Blocklist domain</label><input id="blockDomain" placeholder="ads.example.com" style="width:100%;padding:11px;border-radius:8px;background:#101a2d;color:#edf3ff;border:1px solid #202b40"></div><div><label for="allowDomain">Allowlist domain</label><input id="allowDomain" placeholder="trusted.example" style="width:100%;padding:11px;border-radius:8px;background:#101a2d;color:#edf3ff;border:1px solid #202b40"></div></div>
+<div class="actions"><button onclick="addAdblockDomain('block')">ADD TO BLOCKLIST</button><button onclick="addAdblockDomain('allow')">ADD TO ALLOWLIST</button></div>
+<div class="actions"><div><b>Blocklist</b><pre id="blockListOut">No custom domains added.</pre></div><div><b>Allowlist</b><pre id="allowListOut">No custom domains added.</pre></div></div>
+<div class="status" id="adblockCounts">Configured rules: 0 block · 0 allow</div>
+<p class="note">The lists are saved in this app only; they are not automatically enforced by Android. The actual system-wide filtering comes from the DNS provider selected in Android Private DNS. DNS filtering may not block every ad, and it may conflict with Proton VPN or some apps. When Proton VPN is connected, its DNS settings may take precedence.</p>
+<pre id="adblockOut">Choose OPEN ANDROID PRIVATE DNS and follow your chosen DNS provider's setup instructions. Mroot does not change DNS silently.</pre></section>
+
+<section id="adbPairPanel" style="grid-column:1/-1"><h2>REAL ADB WIRELESS PAIRING</h2>
+<div class="status" id="adbPairStatus">Not paired · waiting for an authorised ADB host</div>
+<p class="note">This helper prepares the real Android Debug Bridge pairing command. ADB pairing must be completed by an ADB client on a separate trusted host (such as a computer). Mroot itself does not contain an ADB client and cannot claim a connection is active.</p>
+<div class="actions"><button class="primary" onclick="openWirelessDebugging()">OPEN WIRELESS DEBUGGING SETTINGS</button><button onclick="showAdbPairHelp()">PAIRING INSTRUCTIONS</button></div>
+<label for="adbPairAddress">Headset IP address and pairing port (shown under Wireless debugging → Pair device with pairing code)</label>
+<input id="adbPairAddress" placeholder="Example: 192.168.1.25:37123" autocomplete="off" style="width:100%;margin:7px 0 12px;padding:12px;border:1px solid #30415e;border-radius:9px;background:#050b16;color:#fff;font:15px monospace">
+<div class="actions"><button class="primary" onclick="makeAdbPairCommand()">CREATE PAIR COMMAND</button><button onclick="copyAdbPairCommand()">COPY COMMAND</button></div>
+<label for="adbConnectAddress">Connection IP address and port (shown on the main Wireless debugging screen after pairing)</label>
+<input id="adbConnectAddress" placeholder="Example: 192.168.1.25:41235" autocomplete="off" style="width:100%;margin:7px 0 12px;padding:12px;border:1px solid #30415e;border-radius:9px;background:#050b16;color:#fff;font:15px monospace">
+<div class="actions"><button class="primary" onclick="makeAdbConnectCommand()">CREATE CONNECT COMMAND</button><button onclick="copyAdbConnectCommand()">COPY CONNECT COMMAND</button></div>
+<div class="status" id="adbConnectStatus">ADB connection not verified by Mroot</div>
+<pre id="adbConnectOut">After pairing succeeds on your trusted ADB host, create the separate adb connect command here.</pre>
+<pre id="adbPairOut">1. Enable Developer Mode and Wireless debugging on your headset.
+2. Select “Pair device with pairing code”.
+3. Enter the displayed IP:pairing-port above.
+4. Run the generated command on your trusted ADB host, then enter the temporary code when prompted.</pre>
+<p class="note">The temporary six-digit code is entered only into the trusted ADB client prompt. Do not paste it into Mroot or share it. After pairing, use the separate “IP address &amp; port” shown on the main Wireless debugging screen for the ADB connect step. Pairing authorises that host for ADB; it does not grant root access. Turn Wireless debugging off or revoke the host when finished.</p></section>
+<section class="terminal"><div class="termhead"><h2 style="margin:0">SINGULARITY-STYLE COMMAND TERMINAL</h2><small>SIMULATED / READ-ONLY</small></div>
+<p class="note">A built-in command console for Mroot diagnostics. Commands run inside this page only; this is not an operating-system shell and cannot grant root, modify games, bypass permissions, or execute device commands.</p>
+<div id="termOut" class="termout" aria-live="polite">MROOT TERMINAL [Quest Edition]
+Session initialised. Type <b>help</b> to view available commands.
+
+</div>
+<div class="termprompt"><input id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mroot > enter command" aria-label="Terminal command"><button class="primary" onclick="runTerminal()">RUN</button></div>
+<div class="script-panel" style="margin-top:14px;border:1px solid #245a75;border-radius:10px;padding:12px;background:#06111a">
+<h3 style="margin:0 0 6px">JAVASCRIPT SCRIPT RUNNER</h3>
+<p class="note">Run small JavaScript experiments in an isolated browser sandbox. Scripts cannot access Android, ADB, root, Mroot's page, device files, or network connections. Avoid endless loops; each run is stopped after a short time.</p>
+<textarea id="termScript" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" style="box-sizing:border-box;width:100%;max-width:100%;resize:vertical;background:#02070b;color:#8ef5ce;border:1px solid #245a75;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,monospace" placeholder="// Example script\nconst total = 12 + 30;\nconsole.log('Hello from Mroot!', total);"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="primary" onclick="runUserScript()">RUN SCRIPT</button><button onclick="document.getElementById('termScript').value=''">CLEAR EDITOR</button></div>
+<div id="scriptOut" class="termout" aria-live="polite" style="height:100px;max-height:24vh;margin-top:9px">Script output will appear here.\n</div>
+
+<div class="script-panel" style="margin-top:14px;border:1px solid #245a75;border-radius:10px;padding:12px;background:#06111a">
+<h3 style="margin:0 0 6px">CUSTOM CODE IMPORTER</h3>
+<p class="note">Import your own JavaScript, JSON, HTML, or CSS files into this workspace. Review and edit the selected file, then export it. Imported code is not automatically executed.</p>
+<input id="mrootCodeFiles" type="file" multiple accept=".js,.json,.html,.css,.txt" style="max-width:100%;margin:8px 0" onchange="mrootImportCodeFiles(event)">
+<select id="mrootCodeSelect" aria-label="Imported code files" style="width:100%;padding:9px;background:#02070b;color:#8ef5ce;border:1px solid #245a75;border-radius:8px" onchange="mrootSelectCodeFile()"><option value="">No imported files</option></select>
+<textarea id="mrootCodeEditor" rows="8" spellcheck="false" style="box-sizing:border-box;width:100%;max-width:100%;margin-top:8px;resize:vertical;background:#02070b;color:#8ef5ce;border:1px solid #245a75;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,monospace" placeholder="Choose a code file to view or edit"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="primary" onclick="mrootSaveCodeEdit()">SAVE EDIT</button><button onclick="mrootExportCodeFile()">EXPORT SELECTED FILE</button><button onclick="mrootClearCodeFiles()">CLEAR IMPORTS</button></div>
+<div id="mrootCodeStatus" class="note" aria-live="polite" style="margin-top:8px">Files stay in this page session until exported.</div>
+</div>
+</div>
+
+<div class="script-panel" style="margin-top:14px;border:1px solid #8a6530;border-radius:10px;padding:12px;background:#151007">
+<h3 style="margin:0 0 6px">ROOT CODE IMPORTER · REVIEW ONLY</h3>
+<p class="note">Import shell-script text for inspection and editing. Mroot will not execute imported root scripts, request elevated privileges, or apply changes to your Quest. Review unknown code carefully.</p>
+<input id="mrootRootCodeFile" type="file" accept=".sh,.txt" style="max-width:100%;margin:8px 0" onchange="mrootImportRootCode(event)">
+<textarea id="mrootRootCodeEditor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off" style="box-sizing:border-box;width:100%;max-width:100%;resize:vertical;background:#02070b;color:#ffd58a;border:1px solid #8a6530;border-radius:8px;padding:10px;font:12px/1.5 ui-monospace,monospace" placeholder="# Imported shell script will appear here for review"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="primary" onclick="mrootExportRootCode()">EXPORT REVIEWED SCRIPT</button><button onclick="mrootClearRootCode()">CLEAR</button></div>
+<div id="mrootRootCodeStatus" class="note" aria-live="polite" style="margin-top:8px">No root script imported. Review/export only; execution is disabled.</div>
+</div>
+</div>
+</section>
+<section style="grid-column:1/-1"><h2>QUEST FEATURE SUPPORT</h2>
+<div class="status">Feature availability on Meta Quest · accurate capability labels</div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+<thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid #26334a">Feature</th><th style="text-align:left;padding:10px;border-bottom:1px solid #26334a">Quest support</th><th style="text-align:left;padding:10px;border-bottom:1px solid #26334a">Notes</th></tr></thead><tbody>
+<tr><td style="padding:9px">Network INFO</td><td>✅ Supported</td><td>Browser or standard Android network details</td></tr>
+<tr><td style="padding:9px">PING / DNS</td><td>✅ Basic tests</td><td>DNS lookup and connection timing in APK; browser-safe request timing in web version</td></tr>
+<tr><td style="padding:9px">Logcat</td><td>⚠️ ADB required</td><td>System log access needs an authorised external ADB session</td></tr>
+<tr><td style="padding:9px">App listing</td><td>⚠️ Limited</td><td>Android APK can list launchable apps; browser cannot inspect installed apps</td></tr>
+<tr><td style="padding:9px">Storage information</td><td>✅ Supported</td><td>Standard storage totals and available space</td></tr>
+<tr><td style="padding:9px">File listing</td><td>⚠️ User permission</td><td>Only folders/files explicitly selected through Android's file picker</td></tr>
+<tr><td style="padding:9px">Save logs</td><td>✅ Supported</td><td>Exports a diagnostic report using the system save dialog</td></tr>
+<tr><td style="padding:9px">Stay awake</td><td>✅ Supported</td><td>Toggle screen-awake behavior while the APK is open</td></tr>
+<tr><td style="padding:9px">Shell connection</td><td>⚠️ Authorised ADB</td><td>Connect through an explicitly authorised ADB host; no browser shell</td></tr>
+<tr><td style="padding:9px">Root check</td><td>⚠️ Read-only</td><td>Reports only whether root indicators are visible; not a guarantee</td></tr>
+<tr><td style="padding:9px">Run ROOT</td><td>❌ Unsupported</td><td>No rooting, exploit, or security-bypass feature</td></tr>
+</tbody></table></div>
+<p class="note">A checkmark means the supported diagnostic function is available, not that every Quest OS version exposes every system detail.</p></section>
+</main>
+<section id="endClintPanel" style="grid-column:1/-1"><h2>END CLINT · CUSTOM GAME MENU</h2>
+<div class="status" id="endClintStatus">Choose a supported development target to configure your menu.</div>
+<label for="endClintGame">GAME / PROJECT</label>
+<select id="endClintGame" style="display:block;width:100%;margin:8px 0 12px;padding:12px;border-radius:9px;background:#101a2d;color:#edf3ff;border:1px solid #202b40">
+<option value="mygame">My own game / project</option><option value="unity">Unity project I own</option><option value="godot">Godot project I own</option><option value="unreal">Unreal project I own</option><option value="external">Other game (external companion only)</option></select>
+<div class="actions">
+<label><input type="checkbox" id="ecInfo" checked> Show info panel</label>
+<label><input type="checkbox" id="ecFps" checked> Show FPS placeholder</label>
+<label><input type="checkbox" id="ecControls"> Show controls panel</label>
+<label><input type="checkbox" id="ecTheme" checked> Neon blue theme</label>
+</div>
+<div class="actions" style="margin-top:12px"><button class="primary" onclick="saveEndClint()">SAVE MENU CONFIG</button><button onclick="previewEndClint()">OPEN MENU PREVIEW</button><button onclick="exportEndClint()">EXPORT CONFIG</button></div>
+<div id="endClintPreview" hidden style="margin-top:14px;border:1px solid #2868f5;border-radius:12px;padding:14px;background:#080d1b"><div style="display:flex;justify-content:space-between;align-items:center"><b>END CLINT</b><button onclick="document.getElementById('endClintPreview').hidden=true">CLOSE</button></div><p id="ecPreviewContent" class="note">Menu preview</p></div>
+<p class="note">This builds and previews a menu configuration inside Mroot. It does not inject into, modify, or automatically appear inside third-party games. For an actual in-game menu, add the exported configuration and menu code to a game you own or develop using that engine's supported tools. External companion mode stays outside the game.</p>
+<pre id="endClintOut">No menu configuration saved yet.</pre></section>
+
+<footer>M root · Read-only diagnostics · No rooting or security bypass</footer>
+<script>
+let report='';function msg(id,s){document.getElementById(id).textContent=s}
+function openAndroidSettings(){if(window.QuestDevice&&QuestDevice.openAndroidSettings){const result=QuestDevice.openAndroidSettings();const target=document.getElementById('adbPairOut')||document.getElementById('vpnOut');if(target)target.textContent=result;else alert(result);return;}const target=document.getElementById('adbPairOut')||document.getElementById('vpnOut');if(target)target.textContent='This page is running in a browser. Open your device Settings app manually; browser pages cannot launch Android system settings.';else alert('Open your device Settings app manually.');}
+function openDeveloperOptions(){const target=document.getElementById('adbPairOut')||document.getElementById('pairError');if(window.QuestDevice&&QuestDevice.openDeveloperOptions){const result=QuestDevice.openDeveloperOptions();if(target)target.textContent=result;else alert(result);return;}const message='This page is running in a browser, so it cannot launch Meta Quest system settings. Open the headset Settings app manually.';if(target)target.textContent=message;else alert(message);}
+let vpnTimerStart=0,vpnTimerHandle=null;
+function openProtonVPN(withCountry=false){const c=document.getElementById('vpnCountry')?.value||'Fastest available';if(window.QuestDevice){msg('vpnOut',QuestDevice.openProtonVPN()+(withCountry?'\nPreferred country: '+c+' (select it in Proton VPN if available).':''));return;}msg('vpnOut','Open the Proton VPN app on your device, then choose '+c+' and connect. If it is not installed, use https://protonvpn.com/download-android');window.open('https://protonvpn.com/download-android','_blank','noopener');}
+function openProtonSettings(){if(window.QuestDevice){msg('vpnOut',QuestDevice.openProtonVPN()+'\nOpen Settings inside Proton VPN to manage protocol and connection options.');}else{msg('vpnOut','Open Proton VPN and use its Settings page.');window.open('https://protonvpn.com/support/','_blank','noopener');}}
+function vpnHelp(){msg('vpnOut','1. Open Proton VPN.\n2. Sign in to your account.\n3. Choose a country/server available on your plan.\n4. Tap Connect and approve Android VPN permission if prompted.\n5. Return here and tap CHECK VPN STATUS.');}
+function showVPNIPHelp(){msg('vpnOut','For the public IP currently used by the VPN, open Proton VPN and view its connection details, or visit https://ip.me after connecting. Mroot does not infer or fabricate an IP address.');if(window.QuestDevice)QuestDevice.openProtonVPN();}
+function checkVPN(){if(window.QuestDevice){let s=QuestDevice.vpnStatus();msg('vpnStatus',s);msg('vpnOut',s+'\nAndroid reports whether a VPN transport is active. It cannot identify Proton with certainty.');}else{msg('vpnStatus','Browser cannot verify Android VPN transport');msg('vpnOut','The browser cannot reliably identify the active VPN app. Check the VPN key/status indicator in Quest/Android settings or open Proton VPN.');}}
+function renderVPNTimer(){if(!vpnTimerStart)return;let sec=Math.floor((Date.now()-vpnTimerStart)/1000);document.getElementById('vpnTimer').textContent='Session timer (manual): '+String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+'\nTimer is not proof of VPN connection.';}
+function startVPNTimer(){if(vpnTimerHandle)clearInterval(vpnTimerHandle);vpnTimerStart=Date.now();renderVPNTimer();vpnTimerHandle=setInterval(renderVPNTimer,1000);}
+function stopVPNTimer(){if(vpnTimerHandle)clearInterval(vpnTimerHandle);vpnTimerHandle=null;vpnTimerStart=0;msg('vpnTimer','Session timer: stopped. This timer does not disconnect Proton VPN.');}
+
+function deviceInfo(){if(window.QuestDevice){msg('deviceOut',QuestDevice.snapshot()+'\n'+QuestDevice.battery());msg('deviceStatus','Native snapshot');return}
+msg('deviceOut',JSON.stringify({userAgent:navigator.userAgent,platform:navigator.platform,language:navigator.language,online:navigator.onLine,screen:screen.width+' × '+screen.height,viewport:innerWidth+' × '+innerHeight,cores:navigator.hardwareConcurrency||'not exposed'},null,2))}
+function storageInfo(){if(window.QuestDevice){msg('deviceOut',QuestDevice.storage());return}navigator.storage?.estimate().then(q=>msg('deviceOut',q?'Origin storage used: '+Math.round(q.usage/1048576)+' MB\nQuota: '+Math.round(q.quota/1048576)+' MB':'Storage estimate unavailable'))}
+function networkInfo(){if(window.QuestDevice){msg('netOut',QuestDevice.network());return}msg('netStatus','Online: '+(navigator.onLine?'yes':'no'));msg('netOut','Browser online flag: '+navigator.onLine+'\nConnection details: '+(navigator.connection?JSON.stringify(navigator.connection):'not exposed'))}
+async function pingTest(){let t=performance.now();try{await fetch(location.href,{method:'HEAD',cache:'no-store'});msg('netOut','HTTPS request round trip: '+Math.round(performance.now()-t)+' ms\nThis is not an ICMP ping.')}catch(e){msg('netOut','Request failed: '+e.message)}}
+function makeReport(){report='M root\n'+new Date().toISOString()+'\nOnline: '+navigator.onLine+'\n'+navigator.userAgent+'\nBrowser-safe diagnostics only.';msg('logOut',report)}
+async function copyReport(){if(!report)makeReport();try{await navigator.clipboard.writeText(report);msg('logOut',report+'\n\nCopied.')}catch(e){msg('logOut',report+'\nClipboard permission unavailable; select and copy manually.')}}
+function appInfo(){msg('appOut','Installed-app inventory is not exposed to ordinary web pages.')}
+function showFile(el){let f=el.files[0];msg('fileOut',f?f.name+'\n'+f.size+' bytes\n'+(f.type||'unknown type'):'No file selected')}
+
+const termHistory=[];let termIndex=0;
+function termWrite(line){const el=document.getElementById('termOut');el.textContent+=line+'\n';el.scrollTop=el.scrollHeight;}
+function runTerminal(){const input=document.getElementById('termInput');const raw=input.value.trim();if(!raw)return;input.value='';termHistory.push(raw);termIndex=termHistory.length;termWrite('mroot > '+raw);const p=raw.toLowerCase().split(/\s+/);const cmd=p[0];
+switch(cmd){case 'help':termWrite('AVAILABLE COMMANDS\n help       Show this command list\n status     Show browser session status\n device     Show basic device/browser details\n network    Show browser connectivity status\n history    Show commands entered this session\n clear      Clear terminal output\n about      Explain terminal limits\n vpn        Open Proton VPN guidance\n adblock    Show DNS ad-blocking status\n adblock on/off  Toggle Mroot preference\n export     Create a diagnostic report');break;
+case 'status':termWrite('SESSION: ACTIVE\nMODE: '+(window.QuestDevice?'ANDROID WEBVIEW':'BROWSER')+'\nONLINE: '+(navigator.onLine?'YES':'NO')+'\nPRIVILEGE: STANDARD / NO ROOT');break;
+case 'device':termWrite('USER AGENT: '+navigator.userAgent+'\nPLATFORM: '+(navigator.platform||'not exposed')+'\nSCREEN: '+screen.width+' x '+screen.height+'\nCORES: '+(navigator.hardwareConcurrency||'not exposed'));break;
+case 'network':termWrite('ONLINE FLAG: '+(navigator.onLine?'ONLINE':'OFFLINE')+'\nCONNECTION API: '+(navigator.connection?'available':'not exposed')+'\nNo port scans or network probing are performed.');break;
+case 'adblock':if(p[1]==='on')abEnabled=true;else if(p[1]==='off')abEnabled=false;renderAB();termWrite('DNS ad-blocking setup. '+document.getElementById('adblockStatus').textContent+'\nConfigured domains: '+(getAB().block.length)+' block / '+(getAB().allow.length)+' allow. Use OPEN ANDROID PRIVATE DNS to configure actual filtering.');break;
+case 'vpn':termWrite('Proton VPN panel: country preference, launch app, Android VPN status check, manual session timer, settings help and public-IP guidance. Actual server selection and connection happen in Proton VPN.');break;
+case 'history':termHistory.forEach((v,i)=>termWrite((i+1)+': '+v));break;
+case 'clear':document.getElementById('termOut').textContent='MROOT TERMINAL [Quest Edition]\n';break;
+case 'root':checkRootAccess();termWrite('Checked read-only root indicators. See ROOT / SINGULARITY ACCESS STATUS.');break;
+case 'about':termWrite('Mroot diagnostic console. Commands are local JavaScript demonstrations only. No shell, root, ADB pairing, game mod loading, file-system access, or security bypass is provided.');break;
+case 'export':makeReport();termWrite('Diagnostic report created in LOGCAT / REPORTS.');break;
+default:termWrite('Unknown command: '+cmd+'. Type help.');}}
+document.addEventListener('DOMContentLoaded',()=>{const i=document.getElementById('termInput');if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter')runTerminal();else if(e.key==='ArrowUp'){e.preventDefault();termIndex=Math.max(0,termIndex-1);i.value=termHistory[termIndex]||'';}else if(e.key==='ArrowDown'){e.preventDefault();termIndex=Math.min(termHistory.length,termIndex+1);i.value=termHistory[termIndex]||'';}});});
+
+function runUserScript(){
+ const editor=document.getElementById('termScript'),out=document.getElementById('scriptOut');
+ const code=editor?editor.value:'';
+ if(!code.trim()){out.textContent='Enter a JavaScript script first.';return;}
+ out.textContent='Running in isolated sandbox...\\n';
+ const frame=document.createElement('iframe');
+ frame.setAttribute('sandbox','allow-scripts');
+ frame.setAttribute('title','Isolated Mroot script sandbox');
+ frame.style.display='none';
+ const payload=JSON.stringify(code);
+ frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; connect-src \'none\'; img-src \'none\'; style-src \'none\'; form-action \'none\'; navigate-to \'none\'"><script>const source='+payload+';const send=(v)=>parent.postMessage({type:"mroot-script-output",value:String(v)},"*");const console={log:(...a)=>send(a.map(x=>typeof x==="string"?x:JSON.stringify(x)).join(" ")),info:(...a)=>send(a.join(" ")),warn:(...a)=>send("WARN: "+a.join(" ")),error:(...a)=>send("ERROR: "+a.join(" "))};try{(new Function("console",source))(console);send("[script finished]")}catch(e){send("Script error: "+e.message)}<\\/script>';
+ const handler=e=>{if(e.source!==frame.contentWindow||!e.data||e.data.type!=='mroot-script-output')return;out.textContent+=e.data.value+'\\n';out.scrollTop=out.scrollHeight;};
+ window.addEventListener('message',handler);document.body.appendChild(frame);
+ const cleanup=()=>{window.removeEventListener('message',handler);if(frame.parentNode)frame.parentNode.removeChild(frame);};
+ setTimeout(()=>{if(frame.parentNode){out.textContent+='[stopped after 1.5 seconds]\\n';cleanup();}},1500);
+ setTimeout(()=>{if(!frame.parentNode)cleanup();},1600);
+}
+
+function checkRootAccess(){const s=document.getElementById('rootAccessStatus'),o=document.getElementById('rootAccessOut'),advanced=document.getElementById('rootAdvancedTools');let result='Browser mode: device root status cannot be inspected. Open the Android APK to check common indicators.';let possible=false;try{if(window.QuestDevice&&typeof QuestDevice.rootStatus==='function'){result=QuestDevice.rootStatus();possible=/possible root indicator found/i.test(result);}}catch(e){result='Root status unavailable: '+e.message;}s.textContent=possible?'Possible root indicator found · limited read-only diagnostics unlocked':'Root not verified · advanced diagnostics locked';o.textContent=result+'\n\nA file indicator is not proof of active root access. Singularity status is not independently verified.';advanced.hidden=!possible;document.getElementById('rootAdvancedOut').textContent=possible?'Possible root indicator detected. Available here: device information, network status, storage summary, and app-provided diagnostics. No privileged operations are enabled.':'No verified root indicator. Standard tools remain available.';}
+function showRootAccessInfo(){document.getElementById('rootAccessOut').textContent='Android app: checks a few common su file paths only. This can produce false positives and false negatives. Browser: cannot inspect Android system files. ADB: Mroot does not host an ADB daemon or verify pairing. Singularity: no verified SDK/service is included, so compatibility remains unknown. A root indicator does not mean unrestricted access or authorisation to modify games.';}
+function runTempRoot(){
+ const s=document.getElementById('tempRootStatus'),o=document.getElementById('tempRootOut'),perm=document.getElementById('tempRootPermOut');
+ s.textContent='Running read-only diagnostics…';o.textContent='Collecting available device information. No root command, shell command, file change, or privilege request will be attempted.';
+ const parts=[];const native=!!(window.QuestDevice);
+ try{parts.push('PLATFORM: '+(native?'Mroot Android app bridge available':'Browser mode · native device bridge unavailable'));}catch(e){}
+ try{parts.push('DEVICE DETAILS:\n'+(native&&QuestDevice.snapshot?QuestDevice.snapshot():'Not available in browser mode.'));}catch(e){parts.push('DEVICE DETAILS: unavailable · '+e.message)}
+ try{parts.push('ROOT INDICATORS:\n'+(native&&QuestDevice.rootStatus?QuestDevice.rootStatus():'Cannot inspect Android system files from a browser.'));}catch(e){parts.push('ROOT INDICATORS: unavailable · '+e.message)}
+ try{parts.push('STORAGE:\n'+(native&&QuestDevice.storage?QuestDevice.storage():'Browser storage is not the headset system storage.'));}catch(e){parts.push('STORAGE: unavailable · '+e.message)}
+ try{parts.push('NETWORK:\n'+(native&&QuestDevice.network?QuestDevice.network():'Browser network details are restricted.'));}catch(e){parts.push('NETWORK: unavailable · '+e.message)}
+ try{parts.push('VPN:\n'+(native&&QuestDevice.vpnStatus?QuestDevice.vpnStatus():'VPN transport cannot be verified in browser mode.'));}catch(e){parts.push('VPN: unavailable · '+e.message)}
+ parts.push('ADB: Not connected or verified by Mroot. Pairing must be completed in a separate authorised ADB client.');
+ parts.push('SINGULARITY: Not verified. No Singularity integration or compatibility database is bundled.');
+ parts.push('SESSION TYPE: Read-only diagnostic report · no temporary root session was created.');
+ o.textContent=parts.join('\n\n');
+ if(perm)perm.textContent='Declared app permissions in this build: INTERNET and ACCESS_NETWORK_STATE. No root permission is declared. Android may impose additional platform restrictions.';
+ s.textContent='Diagnostics complete · '+(native?'Android information collected':'browser-limited report');
+}
+function checkTempRoot(){runTempRoot();}
+function runSingularityCheck(){const native=!!window.QuestDevice;document.getElementById('singularityStatus').textContent='Singularity: UNKNOWN · no verified integration';document.getElementById('singularityOut').textContent='Platform: '+(native?'Android app':'browser')+'\nCompatibility: not verified\nIntegration: no official Singularity SDK/service configured in this project\nAvailable Mroot functions: read-only device snapshot, storage summary, network status, VPN transport status, and common root-indicator check (Android app only).\nUnavailable: temporary root, unrestricted permissions, privileged shell, arbitrary game modification, or automatic Singularity feature unlock.\nResult: Mroot cannot confirm that Singularity is installed or supported on this headset.';}
+function endTempRootSession(){document.getElementById('tempRootStatus').textContent='Diagnostic session ended';document.getElementById('tempRootOut').textContent='The displayed diagnostic report has been cleared. No root session or privileged process was started.';document.getElementById('tempRootPermOut').textContent='Permission summary cleared. Mroot did not change Android permissions.';}
+
+const abKey='mrootAdblockListsV1'; let abEnabled=true;
+function getAB(){try{return JSON.parse(localStorage.getItem(abKey)||'{"block":[],"allow":[]}')}catch(e){return {block:[],allow:[]}}}
+function saveAB(v){localStorage.setItem(abKey,JSON.stringify(v));renderAB()}
+function validDomain(v){v=v.trim().toLowerCase().replace(/^https?:\/\//,'').split('/')[0];return /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(v)?v:null}
+function renderAB(){const d=getAB();document.getElementById('blockListOut').textContent=d.block.join('\n')||'No custom domains added.';document.getElementById('allowListOut').textContent=d.allow.join('\n')||'No custom domains added.';document.getElementById('adblockCounts').textContent='Configured rules: '+d.block.length+' block · '+d.allow.length+' allow';document.getElementById('adblockPref').textContent='Mroot preference: '+(abEnabled?'enabled':'disabled')+' (does not itself filter traffic)';document.getElementById('adblockStatus').textContent='DNS filtering: '+(window.QuestDevice?'Android Private DNS settings available':'use your device/browser DNS settings')+' · provider status not verified'}
+function addAdblockDomain(kind){const id=kind==='block'?'blockDomain':'allowDomain',el=document.getElementById(id),domain=validDomain(el.value);if(!domain){document.getElementById('adblockOut').textContent='Enter a valid domain, such as ads.example.com.';return}const d=getAB(),other=kind==='block'?'allow':'block';d[kind]=[...new Set([...d[kind],domain])].filter(x=>!d[other].includes(x));el.value='';saveAB(d);document.getElementById('adblockOut').textContent=domain+' saved to local '+kind+'list. It is not enforced by Mroot.'}
+function setAdblockEnabled(){abEnabled=!abEnabled;renderAB();document.getElementById('adblockOut').textContent='Mroot preference changed. This does not turn Android DNS filtering on or off.'}
+function resetAdblockLists(){if(!confirm('Clear both custom domain lists?'))return;saveAB({block:[],allow:[]});document.getElementById('adblockOut').textContent='Local lists cleared.'}
+function exportAdblockLists(){const d=getAB(),blob=new Blob([JSON.stringify({blocklist:d.block,allowlist:d.allow},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mroot-adblock-lists.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('adblockOut').textContent='Exported local domain lists. Export does not activate filtering.'}
+function openPrivateDns(){if(window.QuestDevice){document.getElementById('adblockOut').textContent=QuestDevice.openPrivateDnsSettings();return}document.getElementById('adblockOut').textContent='Open your device Settings and search for Private DNS. Choose a trusted ad-blocking DNS provider and enter the provider hostname from its official setup page. Browser pages cannot change system DNS.'}
+document.addEventListener('DOMContentLoaded',renderAB);
+
+
+function unlockFromPairAdmin(){const input=document.getElementById('pairAdminCode');const err=document.getElementById('pairError');const value=(input.value||'').trim();if(!/^\d{10}$/.test(value)){err.textContent='Enter exactly 10 numbers for the admin code.';input.focus();return;}if(value!==MROOT_ADMIN_CODE){err.textContent='Incorrect admin code.';input.value='';input.focus();return;}const gate=document.getElementById('pairGate');if(gate)gate.remove();document.body.classList.remove('locked');const tools=document.getElementById('mrootAdminTools');if(tools)tools.hidden=false;const message=document.getElementById('mrootAdminMessage');if(message)message.textContent='Admin dashboard unlocked from pairing screen.';const mode=document.getElementById('mode');if(mode)mode.textContent='Admin mode · local dashboard only';input.value='';}
+
+function unlockMrootTools(){const p=document.getElementById('pairPort'),c=document.getElementById('pairCode'),err=document.getElementById('pairError');const port=Number(p.value.trim()),code=c.value.trim();if(!Number.isInteger(port)||port<1||port>65535){err.textContent='Enter a valid pairing port (1–65535).';p.focus();return;}if(!/^\d{6}$/.test(code)){err.textContent='Enter the six-digit temporary pairing code.';c.focus();return;}document.body.classList.remove('locked');const gate=document.getElementById('pairGate');if(gate)gate.remove();const mode=document.getElementById('mode');if(mode)mode.textContent='Pair details accepted · ADB pairing still required';const status=document.getElementById('mrootAdminMessage');if(status)status.textContent='Port and code format accepted locally. No ADB pairing was performed; complete pairing in a trusted ADB client.';c.value='';}
+function isMrootPhone(){const ua=navigator.userAgent||'';const isQuest=/OculusBrowser|Quest|PicoBrowser|VIVEBrowser/i.test(ua);return !isQuest&&(/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua));}
+function applyDevicePairingRule(){const button=document.getElementById('phoneToolsButton');const note=document.getElementById('phoneToolsNote');if(isMrootPhone()){if(button)button.hidden=false;if(note)note.hidden=false;}}
+function unlockPhoneTools(){if(!isMrootPhone()){const e=document.getElementById('pairError');if(e)e.textContent='Phone-only access is available on supported phone browsers.';return;}const gate=document.getElementById('pairGate');if(gate)gate.remove();document.body.classList.remove('locked');const mode=document.getElementById('mode');if(mode)mode.textContent='Phone mode · local tools only';const status=document.getElementById('mrootAdminMessage');if(status)status.textContent='Phone access enabled. Device-level permissions remain separate.';}
+document.addEventListener('DOMContentLoaded',applyDevicePairingRule);
+
+function openWirelessDebugging(){if(window.QuestDevice&&QuestDevice.openWirelessDebuggingSettings){msg('adbPairOut',QuestDevice.openWirelessDebuggingSettings());return;}msg('adbPairOut','Open headset Settings → System → Developer Options → Wireless debugging. In Quest Browser, open Settings manually; browser pages cannot launch Android system settings.');}
+function showAdbPairHelp(){msg('adbPairOut','On the headset: Settings → System → Developer Options → enable Wireless debugging → Pair device with pairing code. Keep the pairing dialog open. On a trusted computer with Android Platform Tools installed, run: adb pair HEADSET_IP:PAIRING_PORT . Enter the temporary six-digit code only in that computer terminal. After success, return to the main Wireless debugging screen, note its separate IP address and port, then run: adb connect HEADSET_IP:CONNECT_PORT . This creates a real ADB connection from that host; Mroot does not run the ADB client.');}
+function makeAdbPairCommand(){const v=document.getElementById('adbPairAddress').value.trim();const out=document.getElementById('adbPairOut');if(!/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}:\d{1,5}$/.test(v)){msg('adbPairStatus','Enter an IPv4 address and pairing port');out.textContent='Enter the headset IP address and pairing port shown in the pairing dialog. Example: 192.168.1.25:37123';return;}const port=Number(v.split(':').pop());if(port<1||port>65535){msg('adbPairStatus','Invalid port');return;}window.mrootAdbPairCommand='adb pair '+v;msg('adbPairStatus','Pair command prepared · not connected');out.textContent='Run on your trusted ADB host:\n'+window.mrootAdbPairCommand+'\nEnter the temporary six-digit code when prompted. Mroot does not perform pairing.';}
+function copyAdbPairCommand(){if(!window.mrootAdbPairCommand){makeAdbPairCommand();if(!window.mrootAdbPairCommand)return;}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(window.mrootAdbPairCommand).then(()=>msg('adbPairStatus','Command copied · pairing still needs to be completed on your ADB host')).catch(()=>msg('adbPairOut','Copy unavailable. Command: '+window.mrootAdbPairCommand));}else{msg('adbPairOut','Copy this command manually on your trusted ADB host: '+window.mrootAdbPairCommand);}}
+
+
+function makeAdbConnectCommand(){const v=document.getElementById('adbConnectAddress').value.trim();const out=document.getElementById('adbConnectOut');if(!/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}:\d{1,5}$/.test(v)){msg('adbConnectStatus','Enter an IPv4 address and connection port');out.textContent='Use the separate IP address and port shown on the main Wireless debugging screen, not the temporary pairing port. Example: 192.168.1.25:41235';return;}const port=Number(v.split(':').pop());if(port<1||port>65535){msg('adbConnectStatus','Invalid port');return;}window.mrootAdbConnectCommand='adb connect '+v;msg('adbConnectStatus','Connect command prepared · not connected or verified');out.textContent='Run this on the same trusted ADB host after adb pair succeeds:\n\n'+window.mrootAdbConnectCommand+'\n\nMroot does not run this command or verify the connection. In the host terminal, use adb devices to confirm the authorised device appears.';}
+function copyAdbConnectCommand(){if(!window.mrootAdbConnectCommand){makeAdbConnectCommand();if(!window.mrootAdbConnectCommand)return;}const v=window.mrootAdbConnectCommand;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(v).then(()=>msg('adbConnectStatus','Command copied · run it on your trusted ADB host')).catch(()=>msg('adbConnectOut','Copy unavailable. Command: '+v));}else{msg('adbConnectOut','Copy this command manually to your trusted ADB host: '+v);}}
+
+const ecKey='mrootEndClintConfigV1';
+function getEndClintConfig(){return {game:document.getElementById('endClintGame').value,info:document.getElementById('ecInfo').checked,fps:document.getElementById('ecFps').checked,controls:document.getElementById('ecControls').checked,theme:document.getElementById('ecTheme').checked};}
+function saveEndClint(){const c=getEndClintConfig();localStorage.setItem(ecKey,JSON.stringify(c));document.getElementById('endClintStatus').textContent='Configuration saved locally · '+c.game;document.getElementById('endClintOut').textContent=JSON.stringify(c,null,2);}
+function previewEndClint(){const c=getEndClintConfig();document.getElementById('ecPreviewContent').textContent=['Project: '+c.game,c.info?'Info panel enabled':null,c.fps?'FPS placeholder enabled':null,c.controls?'Controls panel enabled':null,c.theme?'Neon blue theme':'Default theme'].filter(Boolean).join(' · ');document.getElementById('endClintPreview').hidden=false;document.getElementById('endClintStatus').textContent='Showing local END CLINT preview · not injected into a game';}
+function exportEndClint(){const c=getEndClintConfig(),blob=new Blob([JSON.stringify({name:'END CLINT',...c},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='end-clint-menu-config.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('endClintOut').textContent='Exported end-clint-menu-config.json';}
+document.addEventListener('DOMContentLoaded',()=>{try{const c=JSON.parse(localStorage.getItem(ecKey)||'null');if(c){document.getElementById('endClintGame').value=c.game||'mygame';for(const k of ['info','fps','controls','theme'])document.getElementById('ec'+k[0].toUpperCase()+k.slice(1)).checked=!!c[k];document.getElementById('endClintStatus').textContent='Loaded saved local menu configuration';document.getElementById('endClintOut').textContent=JSON.stringify(c,null,2);}}catch(e){}});
+
+
+const MROOT_ADMIN_CODE='8274916305';
+function unlockMrootAdmin(){const input=document.getElementById('mrootAdminCode');const message=document.getElementById('mrootAdminMessage');const value=(input.value||'').trim();if(!/^\d{10}$/.test(value)){message.textContent='Enter exactly 10 numbers.';input.focus();return;}if(value!==MROOT_ADMIN_CODE){message.textContent='Incorrect admin code.';input.value='';input.focus();return;}document.getElementById('mrootAdminTools').hidden=false;message.textContent='Admin dashboard unlocked on this page.';input.value='';}
+function lockMrootAdmin(){document.getElementById('mrootAdminTools').hidden=true;document.getElementById('mrootAdminMessage').textContent='Admin dashboard locked';}
+
+// Custom code workspace: imported files are treated as text and never auto-run.
+const mrootImportedCode = new Map();
+let mrootSelectedCode = '';
+function mrootImportCodeFiles(event){
+ const files=Array.from(event.target.files||[]);let accepted=0;
+ files.forEach(file=>{const ext=(file.name.split('.').pop()||'').toLowerCase();if(!['js','json','html','css','txt'].includes(ext)){return;}if(file.size>512000){document.getElementById('mrootCodeStatus').textContent='Skipped '+file.name+': maximum file size is 500 KB.';return;}const reader=new FileReader();reader.onload=()=>{mrootImportedCode.set(file.name,String(reader.result||''));mrootRefreshCodeList(file.name);document.getElementById('mrootCodeStatus').textContent='Imported '+file.name+' as editable text. It has not been executed.';};reader.onerror=()=>{document.getElementById('mrootCodeStatus').textContent='Could not read '+file.name+'.';};reader.readAsText(file);accepted++;});
+ if(!accepted)document.getElementById('mrootCodeStatus').textContent='No supported files selected. Use JS, JSON, HTML, CSS, or TXT (up to 500 KB each).';event.target.value='';
+}
+function mrootRefreshCodeList(selectName){const sel=document.getElementById('mrootCodeSelect');sel.innerHTML='';if(!mrootImportedCode.size){sel.add(new Option('No imported files',''));mrootSelectedCode='';document.getElementById('mrootCodeEditor').value='';return;}mrootImportedCode.forEach((v,k)=>sel.add(new Option(k,k)));if(selectName&&mrootImportedCode.has(selectName))sel.value=selectName;else if(mrootSelectedCode&&mrootImportedCode.has(mrootSelectedCode))sel.value=mrootSelectedCode;else sel.selectedIndex=0;mrootSelectCodeFile();}
+function mrootSelectCodeFile(){const sel=document.getElementById('mrootCodeSelect');mrootSelectedCode=sel.value;document.getElementById('mrootCodeEditor').value=mrootSelectedCode?mrootImportedCode.get(mrootSelectedCode):'';}
+function mrootSaveCodeEdit(){if(!mrootSelectedCode){document.getElementById('mrootCodeStatus').textContent='Import and select a file first.';return;}mrootImportedCode.set(mrootSelectedCode,document.getElementById('mrootCodeEditor').value);document.getElementById('mrootCodeStatus').textContent='Saved edits to '+mrootSelectedCode+' in this workspace.';}
+function mrootExportCodeFile(){mrootSaveCodeEdit();if(!mrootSelectedCode)return;const blob=new Blob([mrootImportedCode.get(mrootSelectedCode)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=mrootSelectedCode;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('mrootCodeStatus').textContent='Exported '+mrootSelectedCode+'. Add the downloaded file to custom_code/ in your project ZIP.';}
+function mrootClearCodeFiles(){mrootImportedCode.clear();mrootRefreshCodeList('');document.getElementById('mrootCodeStatus').textContent='Imported workspace cleared.';}
+
+
+let mrootRootCodeName='';
+function mrootImportRootCode(event){
+ const file=(event.target.files||[])[0];event.target.value='';
+ if(!file){return;}
+ const ext=(file.name.split('.').pop()||'').toLowerCase();
+ if(!['sh','txt'].includes(ext)){msg('mrootRootCodeStatus','Only .sh and .txt script files are accepted.');return;}
+ if(file.size>262144){msg('mrootRootCodeStatus','File too large. Maximum size is 256 KB.');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{mrootRootCodeName=file.name;document.getElementById('mrootRootCodeEditor').value=String(reader.result||'');msg('mrootRootCodeStatus','Imported '+file.name+' for review. It has NOT been executed and cannot be run as root here.');};
+ reader.onerror=()=>msg('mrootRootCodeStatus','Could not read the selected file.');reader.readAsText(file);
+}
+function mrootExportRootCode(){
+ const code=document.getElementById('mrootRootCodeEditor').value;
+ if(!mrootRootCodeName&&!code.trim()){msg('mrootRootCodeStatus','Import a .sh or .txt file first.');return;}
+ const base=(mrootRootCodeName||'reviewed-root-script.sh').replace(/[^a-zA-Z0-9._-]/g,'_');
+ const blob=new Blob([code],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=base;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ msg('mrootRootCodeStatus','Exported '+base+'. Add it to your project ZIP manually if needed. Mroot did not execute it.');
+}
+function mrootClearRootCode(){mrootRootCodeName='';document.getElementById('mrootRootCodeEditor').value='';document.getElementById('mrootRootCodeFile').value='';msg('mrootRootCodeStatus','Cleared. No script is loaded.');}
+
+</script></body></html>

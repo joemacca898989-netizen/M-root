@@ -1,0 +1,28 @@
+{
+  "name": "END CLINT",
+  "version": "1.0.0",
+  "target": "your-own-game",
+  "integration": "official-game-project",
+  "toggleKey": "F1",
+  "features": [
+    {
+      "id": "player_panel",
+      "label": "Player panel",
+      "enabled": true
+    },
+    {
+      "id": "visual_settings",
+      "label": "Visual settings",
+      "enabled": true
+    },
+    {
+      "id": "customisation",
+      "label": "Customisation",
+      "enabled": false
+    }
+  ],
+  "notice": "Template only. Implement each feature inside your own game.",
+  "toggleButton": "Quest left controller Y button",
+  "toggleInput": "Unity XR: XRNode.LeftHand + CommonUsages.primaryButton",
+  "editorTestKey": "F1 (Unity Editor only)"
+}
